@@ -1,0 +1,15 @@
+﻿{
+  "version": "1.0",
+  "profile": {
+    "fullName": "",
+    "title": "",
+    "about": "",
+    "email": "",
+    "linkedIn": "",
+    "gitHub": ""
+  },
+  "projects": [],
+  "certificates": [],
+  "milestones": [],
+  "skills": ["Excel", "SQL", "Python", "Data Cleaning"]
+}

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #FFF9F0; min-height: 100vh; padding: 20px; color: #4a3728; }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { color: #5C4033; text-align: center; margin-bottom: 10px; }
+    .last-updated { text-align: center; color: #777; font-size: 0.9rem; margin-bottom: 30px; }
+    section, .section { background: white; border-radius: 10px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h2 { color: #5C4033; border-bottom: 2px solid #F0E6D2; padding-bottom: 8px; margin-bottom: 20px; }
+    label { display: block; margin: 15px 0 5px; font-weight: 600; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+    button, .btn { background: #5C4033; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; margin: 5px 5px 5px 0; text-decoration: none; display: inline-block; }
+    button:hover, .btn:hover { background: #7A5A44; }
+    .btn-secondary, .btn.secondary { background: #E8DFD0; color: #5C4033; }
+    .btn-secondary:hover, .btn.secondary:hover { background: #D9CCB8; }
+		.chart-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+}
+
+    .project-card, .cert-card, .card { border: 1px solid #eee; border-radius: 6px; padding: 15px; margin: 10px 0; position: relative; }
+    .actions { margin-top: 15px; padding-top: 15px; border-top: 1px dashed #ddd; }
+    .status-saved { color: green; font-size: 0.9rem; display: none; }
+    .chart-box { 
+        background: #fdf6ed; 
+        border: 1px solid #e6d5c3; 
+        border-radius: 10px; 
+        padding: 15px; 
+        margin: 15px 0; 
+        text-align: center; 
+    }
+    .chart-container { 
+        position: relative; 
+        height: 180px; 
+        width: 100%; 
+        max-width: 600px; 
+        margin: 0 auto; 
+    }
+    .card-title { font-size: 1.15rem; font-weight: 600; color: #4a3728; margin-bottom: 8px; }
+    .card-desc { color: #7a6555; font-size: 0.95rem; margin-bottom: 12px; }
+    .card-meta { font-size: 0.85rem; color: #a08878; margin-bottom: 12px; }
+    .btn.delete-entry { background: #c62828; position: absolute; top:12px; right:12px; padding:4px 8px; font-size:0.8rem; }
+    .btn.add-entry { background: #2e7d32; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .skill-tag { background: #fff3e6; color: #8b5a2b; padding: 8px 14px; border-radius: 20px; font-size: 0.9rem; }
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 15px; }
+    .resource-card { background: #fff3e6; padding: 14px; border-radius: 6px; border-left: 3px solid #f4a261; }
+    .resource-card a { color: #f57c00; text-decoration: none; font-weight: 500; }
+    .resource-card p { font-size: 0.85rem; color: #7a6555; margin-top: 5px; }
+    @media (max-width: 700px) {
+        .chart-container { height: 150px; }
+        .btn { display: block; width: 100%; text-align: center; margin-right: 0; }
+        .btn.delete-entry { position: relative; top: auto; right: auto; margin-bottom:12px; }
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+	margin: 0 auto 0 0%;
+  padding: 20px 0;
+}
+
+h1 {
+  color: #5C4033;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.updated {
+  font-size: 0.85rem;
+  color: #999;
+}
+.card, section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #5C4033;
+  font-size: 1.25rem;
+  margin: 0 0 15px 0;
+}
+
+label {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+}
+
+input, textarea {
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+header {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+  </style>
+</head>
+<body>
+<div class="container">
+<header style="text-align: center; padding: 30px 0 25px 0;">
+  <h1 contenteditable="true" style="margin-center:">&#127942; [Your Name Here] Portfolio</h1>
+   
+  </h1>
+  <p style="color: #888; font-size: 0.9rem; margin: 10px 0 5px 0;" id="realTimeDate"></p>
+  <p class="subtitle" contenteditable="true" style="text-align: center; color: #666; font-style: italic; margin: 0;">&#128202; Aspiring Data Analyst | Projects, Certificates, and Learning Progress</p>
+
+<p class="updated" contenteditable="true" style="text-align: center; padding-right: 50px; color: #888; font-size: 0.9rem;">Last Updated - [Month Year Here]</p>
+</header>
+
+			 <br>
+      
+    <!-- PROFILE SECTION -->
+    <section id="profileSection">
+      <h2>&#128100; My Profile</h2>
+      <label>Full Name</label>
+      <input type="text" id="profileName" placeholder="Enter your name">
+      
+      <label>Professional Title</label>
+      <input type="text" id="profileTitle" placeholder="e.g. Data Analyst & Project Builder">
+      
+      <label>About Me</label>
+      <textarea id="profileAbout" rows="4" placeholder="Tell people a little about yourself..."></textarea>
+      
+      <label>Email</label>
+      <input type="email" id="profileEmail" placeholder="Your email">
+      
+      <button onclick="saveProfile()">&#128190; Save Profile</button>
+      <span class="status-saved" id="profileSaved">&#10003; Saved!</span>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projectsSection">
+      <h2>&#128188; My Projects</h2>
+      <div id="projectsList"></div>
+      <button class="btn-secondary" onclick="addNewProject()">+ Add New Project</button>
+      <button onclick="saveProjects()">&#128190; Save All Projects</button>
+      <span class="status-saved" id="projectsSaved">&#10003; Saved!</span>
+    </section>
+    <!-- CV SECTION -->
+    <section id="cvSection">
+      <h2> Your CV</h2>
+      <p>Download My CV to view it in PDF.</p>
+      <br>
+     <a href="../data/Trevor Sands.pdf" class="btn" target="_blank"> View My CV</a>
+
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certsSection">
+      <h2>&#127942; My Certificates</h2>
+      <div id="certsList"></div>
+      <button class="btn-secondary" onclick="addNewCert()">+ Add Certificate</button>
+      <button onclick="saveCerts()">&#128190; Save All Certificates</button>
+      <span class="status-saved" id="certsSaved">&#10003; Saved!</span>
+    </section>
+
+
+ <!-- LEARNING TIMELINE -->
+<div class="section">
+    <h2>&#128202;Learning Timeline</h2>
+    <div id="timeline-container">
+        <div class="card">
+            <button class="btn delete-entry" onclick="this.parentElement.remove(); saveMilestones();">x</button>
+            <div class="card-title" contenteditable="true">[Month Year]  [Milestone]</div>
+            <div class="card-desc" contenteditable="true">Example: Started learning Excel and basic spreadsheet analysis.</div>
+        </div>
+    </div>
+    <button class="btn add-entry" onclick="addNewMilestone()">+ Add New Milestone</button>
+    <button onclick="saveMilestones()"> Save Timeline</button>
+    <span class="status-saved" id="milestonesSaved"> Saved!</span>
+</div>
+
+
+    <!-- FEATURED PROJECTS SECTION -->
+ <div class="section">
+    <h2>Featured Projects</h2>
+    <div id="projects-container">
+        <div class="card">
+            <button class="btn delete-entry" onclick="this.parentElement.remove()">x</button>
+            <div class="card-title" contenteditable="true"class="card-title">Sample Sales Analysis</div>
+            <div class="card-title" contenteditable="true"class="card-desc">Explored sales across different product categories to find which areas performed best.</div>
+            <div class="chart-box">
+               <strong>&#128202; Sales by Category</strong>
+
+                <div class="chart-container">
+                    <canvas id="salesChart" aria-label="Bar chart comparing sales by product category" role="img"></canvas>
+                </div>
+            </div>
+            <div class="card-meta">Skills: Excel</div>
+            <a href="documents/projects/project-1-report.pdf" class="btn">View Report</a>
+            <a href="documents/projects/project-1-notes.txt" class="btn secondary">View Notes</a>
+        </div>
+    </div>
+    <button class="btn add-entry" onclick="addNewFeaturedProject()">+ Add New Featured Project</button>
+</div>
+</section>
+
+
+
+    <div class="section">
+        <h2>Where I Learned These Skills</h2>
+        <p>Great places to start your journey too:</p>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <a href="https://www.youtube.com/@AlexTheAnalyst" target="_blank"> Alex The Analyst (YouTube)</a>
+                <p>Free Excel, SQL, Python tutorials</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://analystbuilder.com/" target="_blank"> Analyst Builder</a>
+                <p>Courses, practice & community</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://www.youtube.com/@LukeBarousse" target="_blank"> Luke Barousse</a>
+                <p>SQL & portfolio projects</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://www.youtube.com/@HowToAnalyzeData" target="_blank"> How to Analyze Data</a>
+                <p>Business-focused analysis</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Free Website Hosting</h2>
+        <p>Where to host your portfolio online  completely free:</p>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <a href="https://pages.github.com/" target="_blank"> GitHub Pages</a>
+                <p>Free forever  yourname.github.io</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://www.netlify.com/" target="_blank"> Netlify</a>
+                <p>Drag & drop fastest setup</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://vercel.com/" target="_blank"> Vercel</a>
+                <p>Fast & reliable  free forever</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://discord.gg/analystbuilder" target="_blank"> Community Help</a>
+                <p>Ask questions  get help setting up</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Join the Community</h2>
+        <p>Where people share portfolios, projects, and job opportunities:</p>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <a href="https://www.reddit.com/r/dataanalysis/" target="_blank"> &#128241; Reddit: r/dataanalysis</a>
+                <p>Portfolio showcases & feedback</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://www.reddit.com/r/analytics/" target="_blank"> &#128241; Reddit: r/analytics</a>
+                <p>Industry discussions</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://www.linkedin.com/" target="_blank"> &#128188; LinkedIn</a>
+                <p>Connect & find jobs</p>
+            </div>
+            <div class="resource-card">
+                <a href="https://discord.gg/analystbuilder" target="_blank"> &#128172; Analyst Builder Discord</a>
+                <p>Chat & help in real time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BACKUP & DOWNLOAD -->
+    <section>
+    <h2>&#128230; Backup & Restore</h2>
+      <p style="margin-bottom:15px">Download your data to keep it safe or move it to another computer.</p>
+      <button onclick="downloadBackup()">&#128229;Download Backup File</button>
+      <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreBackup(event)">
+      <button class="btn-secondary" onclick="document.getElementById('restoreInput').click()">&#128228;Restore From Backup</button>
+    </section>
+
+  </div>
+
+<script>
+// -------------------------------------
+// ALL DATA IN ONE PLACE
+// -------------------------------------
+let portfolioData = {
+  profile: { fullName: '', title: '', about: '', email: '' },
+  projects: [],
+  certificates: [],
+  milestones: []
+};
+
+// -------------------------------------
+// SAVE STATUS FEEDBACK
+// -------------------------------------
+function showSaved(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.display = 'inline';
+  setTimeout(() => el.style.display = 'none', 2000);
+}
+
+// -------------------------------------
+// PROFILE
+// -------------------------------------
+function saveProfile() {
+  portfolioData.profile.fullName = document.getElementById('profileName').value;
+  portfolioData.profile.title = document.getElementById('profileTitle').value;
+  portfolioData.profile.about = document.getElementById('profileAbout').value;
+  portfolioData.profile.email = document.getElementById('profileEmail').value;
+  localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+  showSaved('profileSaved');
+}
+
+function loadProfile() {
+  document.getElementById('profileName').value = portfolioData.profile.fullName || '';
+  document.getElementById('profileTitle').value = portfolioData.profile.title || '';
+  document.getElementById('profileAbout').value = portfolioData.profile.about || '';
+  document.getElementById('profileEmail').value = portfolioData.profile.email || '';
+}
+
+// -------------------------------------
+// PROJECTS
+// -------------------------------------
+function addNewProject() {
+  portfolioData.projects.push({ id: Date.now(), title: '', description: '', toolsUsed: '', link: '' });
+  renderProjects();
+}
+
+function renderProjects() {
+  const list = document.getElementById('projectsList');
+  if (!list) return;
+  list.innerHTML = '';
+  portfolioData.projects.forEach((p, idx) => {
+    list.innerHTML += `
+      <div class="project-card">
+        <strong>Project ${idx + 1}</strong>
+        <button class="btn delete-entry" onclick="deleteProject(${idx})">x</button>
+        <label>Title</label>
+        <input type="text" value="${p.title || ''}" onchange="updateProject(${idx}, 'title', this.value)">
+        <label>Description</label>
+        <textarea rows="3" onchange="updateProject(${idx}, 'description', this.value)">${p.description || ''}</textarea>
+        <label>Tools Used</label>
+        <input type="text" value="${p.toolsUsed || ''}" onchange="updateProject(${idx}, 'toolsUsed', this.value)">
+        <label>Link</label>
+        <input type="text" value="${p.link || ''}" onchange="updateProject(${idx}, 'link', this.value)">
+      </div>
+    `;
+  });
+}
+
+function updateProject(index, field, value) {
+  portfolioData.projects[index][field] = value;
+}
+
+function deleteProject(index) {
+  if (confirm('Delete this project?')) {
+    portfolioData.projects.splice(index, 1);
+    renderProjects();
+    saveAllData();
+  }
+}
+
+function saveProjects() {
+  localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+  showSaved('projectsSaved');
+}
+
+// -------------------------------------
+// CERTIFICATES
+// -------------------------------------
+function addNewCert() {
+  portfolioData.certificates.push({ id: Date.now(), name: '', provider: '', dateEarned: '', link: '' });
+  renderCerts();
+}
+
+function renderCerts() {
+  const list = document.getElementById('certsList');
+  if (!list) return;
+  list.innerHTML = '';
+  portfolioData.certificates.forEach((c, idx) => {
+    list.innerHTML += `
+      <div class="cert-card">
+        <strong>Certificate ${idx + 1}</strong>
+        <button class="btn delete-entry" onclick="deleteCert(${idx})">x</button>
+        <label>Name</label>
+        <input type="text" value="${c.name || ''}" onchange="updateCert(${idx}, 'name', this.value)">
+        <label>Issuing Organization</label>
+        <input type="text" value="${c.provider || ''}" onchange="updateCert(${idx}, 'provider', this.value)">
+        <label>Date</label>
+        <input type="text" value="${c.dateEarned || ''}" onchange="updateCert(${idx}, 'dateEarned', this.value)">
+        <label>Link / Reference</label>
+        <input type="text" value="${c.link || ''}" onchange="updateCert(${idx}, 'link', this.value)">
+      </div>
+    `;
+  });
+}
+
+function updateCert(index, field, value) {
+  portfolioData.certificates[index][field] = value;
+}
+
+function deleteCert(index) {
+  if (confirm('Delete this certificate?')) {
+    portfolioData.certificates.splice(index, 1);
+    renderCerts();
+    saveAllData();
+  }
+}
+
+function saveCerts() {
+  localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+  showSaved('certsSaved');
+}
+
+// -------------------------------------
+// LEARNING TIMELINE
+// -------------------------------------
+function saveMilestones() {
+  const cards = document.querySelectorAll('#timeline-container .card');
+  portfolioData.milestones = [];
+  cards.forEach(card => {
+    const titleEl = card.querySelector('.card-title');
+    const descEl = card.querySelector('.card-desc');
+    portfolioData.milestones.push({
+      title: titleEl ? titleEl.innerText : '',
+      desc: descEl ? descEl.innerText : ''
+    });
+  });
+  localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+  showSaved('milestonesSaved');
+}
+
+function loadMilestones() {
+  const container = document.getElementById('timeline-container');
+  if (!container) return;
+  container.innerHTML = '';
+  portfolioData.milestones.forEach(m => {
+    container.innerHTML += `
+      <div class="card">
+        <button class="btn delete-entry" onclick="this.parentElement.remove(); saveMilestones();">x</button>
+        <div class="card-title" contenteditable="true">${m.title}</div>
+        <div class="card-desc" contenteditable="true">${m.desc}</div>
+      </div>
+    `;
+  });
+}
+
+function addNewMilestone() {
+  const container = document.getElementById('timeline-container');
+  if (!container) return;
+  const newCard = document.createElement('div');
+  newCard.className = 'card';
+  newCard.innerHTML = `
+    <button class="btn delete-entry" onclick="this.parentElement.remove(); saveMilestones();">x</button>
+    <div class="card-title" contenteditable="true">[Month Year]  [Milestone]</div>
+    <div class="card-desc" contenteditable="true">Description of what you learned...</div>
+  `;
+  container.appendChild(newCard);
+  saveMilestones();
+}
+
+// -------------------------------------
+// FEATURED PROJECTS
+// -------------------------------------
+function addNewFeaturedProject() {
+  const container = document.getElementById('projects-container');
+  if (!container) return;
+  const newCard = document.createElement('div');
+  newCard.className = 'card';
+  newCard.innerHTML = `
+    <button class="btn delete-entry" onclick="this.parentElement.remove()">x</button>
+    <div class="card-title" contenteditable="true">New Featured Project</div>
+    <div class="card-desc" contenteditable="true">Write your project description here.</div>
+    <div class="card-meta" contenteditable="true">Skills: </div>
+    <a href="#" class="btn">View Report</a>
+    <a href="#" class="btn secondary">View Notes</a>
+  `;
+  container.appendChild(newCard);
+}
+
+// -------------------------------------
+// BACKUP & RESTORE
+// -------------------------------------
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(portfolioData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `portfolio-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function restoreBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      portfolioData = JSON.parse(e.target.result);
+      localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+      loadAllData();
+      alert('? Backup restored!');
+    } catch(err) {
+      alert('? Could not read backup file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// -------------------------------------
+// SAVE & LOAD — MAIN FUNCTIONS
+// -------------------------------------
+function saveAllData() {
+  localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+}
+
+function loadAllData() {
+  const saved = localStorage.getItem('portfolio_data');
+  if (saved) {
+    portfolioData = JSON.parse(saved);
+  }
+  loadProfile();
+  renderProjects();
+  renderCerts();
+  loadMilestones();
+}
+
+// -------------------------------------
+// REAL-TIME DATE
+// -------------------------------------
+function updateDateTime() {
+  const now = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+  const dateString = now.toLocaleDateString('en-GB', options);
+  const timeString = now.toLocaleTimeString('en-GB', timeOptions);
+  const el = document.getElementById('realTimeDate');
+  if (el) el.textContent = dateString + ' at ' + timeString;
+}
+
+// -------------------------------------
+// CHART
+// -------------------------------------
+let salesChartInstance = null;
+function initChart() {
+  const canvas = document.getElementById('salesChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  if (salesChartInstance) salesChartInstance.destroy();
+  const ctx = canvas.getContext('2d');
+  salesChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Home & Kitchen', 'Electronics', 'Clothing', 'Books'],
+      datasets: [{
+        label: 'Sales Amount',
+        data: [45000, 32000, 26000, 15000],
+        backgroundColor: ['#1d4ed8', '#0f766e', '#7c3aed', '#b45309'],
+        borderRadius: 4
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+}
+
+// -------------------------------------
+// START EVERYTHING WHEN PAGE LOADS
+// -------------------------------------
+window.onload = function() {
+  loadAllData();
+  updateDateTime();
+  setInterval(updateDateTime, 60000);
+  initChart();
+};
+
+// -------------------------------------
+// CV SECTION
+// -------------------------------------
+let cvFilePath = '';
+
+function saveCV() {
+  const fileInput = document.getElementById('cvFileInput');
+  const status = document.getElementById('cvStatus');
+  const linkArea = document.getElementById('cvLinkArea');
+  const viewLink = document.getElementById('cvViewLink');
+  
+  if (fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    cvFilePath = 'docs/' + file.name; // assumes you put your CV in the docs folder
+    status.innerHTML = `? Selected: <strong>${file.name}</strong>`;
+    
+    // Create a temporary object URL for preview
+    const fileURL = URL.createObjectURL(file);
+    viewLink.href = fileURL;
+    linkArea.style.display = 'block';
+    
+    portfolioData.cvFileName = file.name;
+    localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+    showSaved('cvSaved');
+  } else {
+    status.innerHTML = '?? Please choose a file first.';
+  }
+}
+
+function loadCV() {
+  if (portfolioData.cvFileName) {
+    document.getElementById('cvStatus').innerHTML = `? Last saved: <strong>${portfolioData.cvFileName}</strong>`;
+    // Note: Full path can't be restored automatically — user must re-select
+  }
+}
+
+// Update loadAllData() to include loadCV()
+// -------------------------------------
+// CV SECTION
+// -------------------------------------
+let cvFileURL = '';
+
+function saveCV() {
+  const fileInput = document.getElementById('cvFileInput');
+  const status = document.getElementById('cvStatus');
+  const linkArea = document.getElementById('cvLinkArea');
+  const viewLink = document.getElementById('cvViewLink');
+  
+  if (fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    cvFileURL = URL.createObjectURL(file);
+    viewLink.href = cvFileURL;
+    linkArea.style.display = 'block';
+    
+    portfolioData.cvFileName = file.name;
+    localStorage.setItem('portfolio_data', JSON.stringify(portfolioData));
+    
+    if (status) status.innerHTML = `? Selected: <strong>${file.name}</strong>`;
+    showSaved('cvSaved');
+  } else {
+    if (status) status.innerHTML = '?? Please choose a file first.';
+  }
+}
+
+function loadCV() {
+  if (portfolioData.cvFileName) {
+    const status = document.getElementById('cvStatus');
+    if (status) status.innerHTML = `? Last saved: <strong>${portfolioData.cvFileName}</strong> — click "Choose File" to update`;
+  }
+}
+function loadAllData() {
+  const saved = localStorage.getItem('portfolio_data');
+  if (saved) {
+    portfolioData = JSON.parse(saved);
+  }
+  loadProfile();
+  renderProjects();
+  renderCerts();
+  loadMilestones();
+  // ? ADD THIS LINE ?
+  loadCV();
+}
+
+
+</script>
+
+
+</body>
+</html>
+

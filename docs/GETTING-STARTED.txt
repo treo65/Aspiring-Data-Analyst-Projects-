@@ -1,0 +1,32 @@
+﻿# 📖 Getting Started Guide
+
+## 1. How to Open Your Portfolio
+- Double-click: website/index.html
+- It opens in your default web browser
+- That's it — no installation needed!
+
+## 2. How to Save Your Information
+- Fill in each section
+- Click the [Save] button below each section
+- You'll see a "✓ Saved!" message
+- Refresh the page — your information stays there ✅
+
+## 3. How to Keep Your Work Safe
+- Go to the bottom → click [Download Backup File]
+- Save the .json file somewhere safe
+- To restore later: click [Restore From Backup] and select your file
+
+## 4. How to Put It Online (Free)
+1. Go to netlify.com or pages.github.com
+2. Upload the entire website folder
+3. You get a link like: yourname.netlify.app
+4. Share it with employers!
+
+## 5. What NOT to Do
+- ❌ Don't move index.html away from the folder
+- ❌ Don't rename files unless you know what you're doing
+- ✅ DO make backups — use the Backup button often
+
+## Need Help?
+- Check the Community links at the bottom of your portfolio page
+- Free tutorials listed in the Learning Resources section
